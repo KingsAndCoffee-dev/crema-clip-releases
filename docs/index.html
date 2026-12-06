@@ -42,9 +42,10 @@
   }
   main, footer { width: 100%; max-width: 36rem; margin: 0 auto; padding-inline: 1.5rem; }
   main { flex: 1; padding-block: clamp(2.5rem, 10vh, 6rem) 3rem; }
-  img { display: block; width: 88px; height: 88px; margin-left: -9px; }
+  .brand { display: flex; align-items: center; gap: 0.6rem; margin: 1rem 0 0.5rem; }
+  .brand img { display: block; width: clamp(2.75rem, 2rem + 4vw, 4rem); height: auto; margin-left: -4px; flex: none; }
   h1, h2 { font-family: "Mona Sans", "Outfit", system-ui, sans-serif; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.12; }
-  h1 { margin: 1rem 0 0.5rem; font-size: clamp(2.25rem, 1.5rem + 4vw, 3.25rem); white-space: nowrap; }
+  h1 { margin: 0; font-size: clamp(2.25rem, 1.5rem + 4vw, 3.25rem); white-space: nowrap; }
   h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
   p { margin: 0; text-wrap: pretty; }
   .lede { font-size: 1.125rem; color: var(--muted); }
@@ -78,9 +79,11 @@
 </head>
 <body>
 <main>
-  <img src="icon.svg" alt="" width="88" height="88">
-  <h1>Crema Clip</h1>
-  <p class="lede"><span>Drop a VOD.</span> <span>Pull the cuts worth posting.</span></p>
+  <div class="brand">
+    <img src="icon.svg" alt="" width="88" height="88">
+    <h1>Crema Clip</h1>
+  </div>
+  <p class="lede">Crema The Crop Clips</p>
 
   <div class="get">
     <p id="phone" class="lede" hidden>Open this link on your Mac or Windows computer.</p>
@@ -93,7 +96,7 @@
     <h2>First time opening it?</h2>
     <dl>
       <dt>Mac</dt>
-      <dd>Right-click the app → <b>Open</b> → <b>Open</b>. If your Mac still blocks it, go to <b>System Settings</b> → <b>Privacy &amp; Security</b> → <b>Open Anyway</b>.</dd>
+      <dd>Right-click the app → <b>Open</b> → <b>Open</b>. If your Mac still blocks it, go to <b>System Settings</b> → <b>Privacy & Security</b> → <b>Open Anyway</b>.</dd>
       <dt>Windows</dt>
       <dd><b>More info</b> → <b>Run anyway</b>.</dd>
     </dl>
