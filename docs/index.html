@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Crema Clip</title>
+<meta name="description" content="Drop a VOD. Pull the cuts worth posting. Free download for Mac and Windows.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download Crema Clip">
+<meta property="og:description" content="Drop a VOD. Pull the cuts worth posting. For Mac and Windows.">
+<meta property="og:url" content="https://kingsandcoffee-dev.github.io/crema-clip-releases/">
+<meta property="og:image" content="https://kingsandcoffee-dev.github.io/crema-clip-releases/og.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta property="og:image:alt" content="Crema Clip app icon">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#140F0C">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Outfit"; font-weight: 400; font-display: swap; src: url("outfit-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Outfit"; font-weight: 600; font-display: swap; src: url("outfit-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Mona Sans"; font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; src: url("MonaSans-Variable.ttf") format("truetype"); }
+  :root {
+    --bg: #140F0C;
+    --border: #3A2E25;
+    --cream: #F0E4D2;
+    --muted: #AA9B8A;
+    --amber: #E8A33D;
+    --primary: #8B5A2B;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--cream);
+    font: 400 1rem/1.55 "Outfit", system-ui, sans-serif;
+  }
+  main, footer { width: 100%; max-width: 36rem; margin: 0 auto; padding-inline: 1.5rem; }
+  main { flex: 1; padding-block: clamp(2.5rem, 10vh, 6rem) 3rem; }
+  img { display: block; width: 88px; height: 88px; margin-left: -9px; }
+  h1, h2 { font-family: "Mona Sans", "Outfit", system-ui, sans-serif; font-weight: 800; font-stretch: 112%; letter-spacing: -0.02em; line-height: 1.12; }
+  h1 { margin: 1rem 0 0.5rem; font-size: clamp(2.25rem, 1.5rem + 4vw, 3.25rem); white-space: nowrap; }
+  h2 { margin: 0 0 0.75rem; font-size: 1.125rem; }
+  p { margin: 0; text-wrap: pretty; }
+  .lede { font-size: 1.125rem; color: var(--muted); }
+  .lede span { display: inline-block; }
+  .get { margin-block: 2rem 3rem; }
+  .button {
+    display: inline-block;
+    padding: 0.875rem 1.75rem;
+    border-radius: 10px;
+    background: var(--primary);
+    color: var(--cream);
+    font-weight: 600;
+    font-size: 1.0625rem;
+    text-decoration: none;
+  }
+  .button:hover { filter: brightness(1.12); }
+  .version, .note { margin-top: 0.75rem; color: var(--muted); font-size: 0.875rem; }
+  a { color: var(--amber); text-underline-offset: 3px; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 4px; }
+  section { border-top: 1px solid var(--border); padding-block: 1.5rem; }
+  dl { margin: 0; display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem 1rem; }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--muted); }
+  dd b { color: var(--cream); font-weight: 600; white-space: nowrap; }
+  ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.5rem; }
+  footer { padding-block: 1.5rem 2rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.875rem; }
+  @media (max-width: 30rem) {
+    .button { display: block; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon.svg" alt="" width="88" height="88">
+  <h1>Crema Clip</h1>
+  <p class="lede"><span>Drop a VOD.</span> <span>Pull the cuts worth posting.</span></p>
+
+  <div class="get">
+    <p id="phone" class="lede" hidden>Open this link on your Mac or Windows computer.</p>
+    <a id="download" class="button" href="https://github.com/KingsAndCoffee-dev/crema-clip-releases/releases">Go to downloads</a>
+    <p id="version" class="version" hidden></p>
+    <p id="note" class="note" hidden></p>
+  </div>
+
+  <section>
+    <h2>First time opening it?</h2>
+    <dl>
+      <dt>Mac</dt>
+      <dd>Right-click the app → <b>Open</b> → <b>Open</b>. If your Mac still blocks it, go to <b>System Settings</b> → <b>Privacy &amp; Security</b> → <b>Open Anyway</b>.</dd>
+      <dt>Windows</dt>
+      <dd><b>More info</b> → <b>Run anyway</b>.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Other versions</h2>
+    <ul>
+      <li id="row-arm" hidden><a id="link-arm">Mac with Apple Silicon (.dmg)</a></li>
+      <li id="row-intel" hidden><a id="link-intel">Mac with Intel (.dmg)</a></li>
+      <li id="row-win" hidden><a id="link-win">Windows (.exe)</a></li>
+      <li><a href="https://github.com/KingsAndCoffee-dev/crema-clip-releases/releases">All releases</a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  Questions? <a href="mailto:info@cremaclip.com">info@cremaclip.com</a>
+</footer>
+<script>
+(function () {
+  var API = "https://api.github.com/repos/KingsAndCoffee-dev/crema-clip-releases/releases/latest";
+  var el = function (id) { return document.getElementById(id); };
+
+  // "mac", "windows", "phone" or "other".
+  function system() {
+    var data = navigator.userAgentData;
+    var ua = navigator.userAgent;
+    var platform = (data && data.platform) || "";
+    // iPads report themselves as Macs, but have a touch screen.
+    if ((data && data.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+        (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return "phone";
+    if (platform === "macOS" || (!platform && /Macintosh/.test(ua))) return "mac";
+    if (platform === "Windows" || (!platform && /Windows/.test(ua))) return "windows";
+    return "other";
+  }
+
+  // Only some browsers say which chip a Mac has. The rest get the Apple Silicon build.
+  function macChip() {
+    var data = navigator.userAgentData;
+    if (!data || !data.getHighEntropyValues) return Promise.resolve("");
+    return data.getHighEntropyValues(["architecture"]).then(
+      function (values) { return values.architecture || ""; },
+      function () { return ""; }
+    );
+  }
+
+  var os = system();
+  if (os === "phone") {
+    el("phone").hidden = false;
+    el("download").textContent = "See all releases";
+  }
+
+  var release = fetch(API, { headers: { Accept: "application/vnd.github+json" } }).then(function (response) {
+    if (!response.ok) throw new Error("No release");
+    return response.json();
+  });
+
+  Promise.all([release, macChip()]).then(function (results) {
+    var latest = results[0];
+    var chip = results[1];
+    var find = function (pattern) {
+      var asset = latest.assets.filter(function (a) { return pattern.test(a.name); })[0];
+      return asset ? asset.browser_download_url : "";
+    };
+    var files = {
+      arm: find(/(aarch64|arm64).*\.dmg$/i),
+      intel: find(/(x64|x86_64).*\.dmg$/i),
+      win: find(/-setup\.exe$/i)
+    };
+    Object.keys(files).forEach(function (key) {
+      if (!files[key]) return;
+      el("link-" + key).href = files[key];
+      el("row-" + key).hidden = false;
+    });
+
+    el("version").textContent = "Version " + String(latest.tag_name).replace(/^v/, "");
+    el("version").hidden = false;
+
+    var intelMac = chip === "x86";
+    var file = os === "mac" ? (intelMac ? files.intel : files.arm) : os === "windows" ? files.win : "";
+    if (!file) return;
+    el("download").href = file;
+    el("download").textContent = os === "mac" ? "Download for Mac" : "Download for Windows";
+    if (os === "mac") {
+      el("note").textContent = intelMac ? "For Macs with an Intel chip." :
+        chip === "arm" ? "For Macs with Apple Silicon." :
+        "For Apple Silicon. On an Intel Mac, pick it under Other versions.";
+      el("note").hidden = false;
+    }
+  }).catch(function () {
+    // The button and "All releases" already point to the releases page.
+  });
+})();
+</script>
+</body>
+</html>
