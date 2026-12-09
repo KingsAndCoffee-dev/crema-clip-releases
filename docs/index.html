@@ -106,7 +106,6 @@
     <h2>Other versions</h2>
     <ul>
       <li id="row-arm" hidden><a id="link-arm">Mac with Apple Silicon (.dmg)</a></li>
-      <li id="row-intel" hidden><a id="link-intel">Mac with Intel (.dmg)</a></li>
       <li id="row-win" hidden><a id="link-win">Windows (.exe)</a></li>
       <li><a href="https://github.com/KingsAndCoffee-dev/crema-clip-releases/releases">All releases</a></li>
     </ul>
@@ -133,7 +132,7 @@
     return "other";
   }
 
-  // Only some browsers say which chip a Mac has. The rest get the Apple Silicon build.
+  // Only some browsers say which chip a Mac has. The rest are offered the Apple Silicon build.
   function macChip() {
     var data = navigator.userAgentData;
     if (!data || !data.getHighEntropyValues) return Promise.resolve("");
@@ -163,7 +162,6 @@
     };
     var files = {
       arm: find(/(aarch64|arm64).*\.dmg$/i),
-      intel: find(/(x64|x86_64).*\.dmg$/i),
       win: find(/-setup\.exe$/i)
     };
     Object.keys(files).forEach(function (key) {
@@ -175,15 +173,18 @@
     el("version").textContent = "Version " + String(latest.tag_name).replace(/^v/, "");
     el("version").hidden = false;
 
-    var intelMac = chip === "x86";
-    var file = os === "mac" ? (intelMac ? files.intel : files.arm) : os === "windows" ? files.win : "";
+    if (os === "mac" && chip === "x86") {
+      el("note").textContent = "Crema Clip needs a Mac with Apple Silicon. It is not built for Intel Macs.";
+      el("note").hidden = false;
+      return;
+    }
+    var file = os === "mac" ? files.arm : os === "windows" ? files.win : "";
     if (!file) return;
     el("download").href = file;
     el("download").textContent = os === "mac" ? "Download for Mac" : "Download for Windows";
     if (os === "mac") {
-      el("note").textContent = intelMac ? "For Macs with an Intel chip." :
-        chip === "arm" ? "For Macs with Apple Silicon." :
-        "For Apple Silicon. On an Intel Mac, pick it under Other versions.";
+      el("note").textContent = chip === "arm" ? "For Macs with Apple Silicon." :
+        "For Macs with Apple Silicon. Intel Macs are not supported.";
       el("note").hidden = false;
     }
   }).catch(function () {
