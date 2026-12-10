@@ -143,6 +143,16 @@
   }
 
   var os = system();
+  var chipPromise = os === "mac" ? macChip() : Promise.resolve("");
+  if (os === "mac") {
+    chipPromise.then(function (chip) {
+      if (chip === "x86") {
+        el("download").hidden = true;
+        el("note").textContent = "Crema Clip for Mac needs Apple Silicon.";
+        el("note").hidden = false;
+      }
+    });
+  }
   if (os === "phone") {
     el("phone").hidden = false;
     el("download").textContent = "See all releases";
@@ -153,7 +163,7 @@
     return response.json();
   });
 
-  Promise.all([release, macChip()]).then(function (results) {
+  Promise.all([release, chipPromise]).then(function (results) {
     var latest = results[0];
     var chip = results[1];
     var find = function (pattern) {
@@ -164,6 +174,13 @@
       arm: find(/(aarch64|arm64).*\.dmg$/i),
       win: find(/-setup\.exe$/i)
     };
+    if (os === "mac" && chip === "x86") {
+      el("download").hidden = true;
+      el("note").textContent = "Crema Clip for Mac needs Apple Silicon.";
+      el("note").hidden = false;
+      return;
+    }
+
     Object.keys(files).forEach(function (key) {
       if (!files[key]) return;
       el("link-" + key).href = files[key];
@@ -173,18 +190,12 @@
     el("version").textContent = "Version " + String(latest.tag_name).replace(/^v/, "");
     el("version").hidden = false;
 
-    if (os === "mac" && chip === "x86") {
-      el("note").textContent = "Crema Clip needs a Mac with Apple Silicon. It is not built for Intel Macs.";
-      el("note").hidden = false;
-      return;
-    }
     var file = os === "mac" ? files.arm : os === "windows" ? files.win : "";
     if (!file) return;
     el("download").href = file;
     el("download").textContent = os === "mac" ? "Download for Mac" : "Download for Windows";
     if (os === "mac") {
-      el("note").textContent = chip === "arm" ? "For Macs with Apple Silicon." :
-        "For Macs with Apple Silicon. Intel Macs are not supported.";
+      el("note").textContent = "For Macs with Apple Silicon.";
       el("note").hidden = false;
     }
   }).catch(function () {
